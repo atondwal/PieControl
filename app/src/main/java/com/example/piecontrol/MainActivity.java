@@ -196,7 +196,7 @@ public class MainActivity extends Activity {
             rows.addAll(levelItems);
         }
         if (adapter == null) {
-            adapter = new SectionedAdapter(rows, getPackageManager(), adapterListener);
+            adapter = new SectionedAdapter(rows, adapterListener);
             recyclerView.setAdapter(adapter);
         } else {
             adapter.updateRows(rows);

@@ -70,7 +70,11 @@ public class AppPickerActivity extends Activity {
         public void onBindViewHolder(@NonNull VH holder, int position) {
             ResolveInfo info = apps.get(position);
             holder.name.setText(info.loadLabel(pm));
-            holder.icon.setImageDrawable(info.loadIcon(pm));
+            try {
+                holder.icon.setImageDrawable(AppIcons.load(AppPickerActivity.this, info.activityInfo.packageName));
+            } catch (PackageManager.NameNotFoundException e) {
+                holder.icon.setImageResource(android.R.drawable.sym_def_app_icon);
+            }
             holder.itemView.setOnClickListener(v -> {
                 ActivityInfo ai = info.activityInfo;
                 Intent result = new Intent();

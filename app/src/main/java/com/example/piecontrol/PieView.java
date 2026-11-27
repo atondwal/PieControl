@@ -2,7 +2,6 @@ package com.example.piecontrol;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -274,8 +273,7 @@ public class PieView extends View {
 
     private Drawable loadIcon(PieItem item) {
         try {
-            PackageManager pm = getContext().getPackageManager();
-            return pm.getApplicationIcon(item.packageName);
+            return AppIcons.load(getContext(), item.packageName);
         } catch (Exception e) {
             return null;
         }

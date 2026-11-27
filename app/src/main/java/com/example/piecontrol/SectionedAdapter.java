@@ -33,12 +33,10 @@ public class SectionedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
     private final List<Object> rows;
     private final Map<Integer, Integer> levelCounts = new HashMap<>();
-    private final PackageManager pm;
     private final Listener listener;
 
-    public SectionedAdapter(List<Object> rows, PackageManager pm, Listener listener) {
+    public SectionedAdapter(List<Object> rows, Listener listener) {
         this.rows = new ArrayList<>(rows);
-        this.pm = pm;
         this.listener = listener;
         rebuildLevelCounts();
     }
@@ -97,7 +95,7 @@ public class SectionedAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             } else {
                 iv.info.setText("Slot " + (item.position + 1));
                 try {
-                    iv.icon.setImageDrawable(pm.getApplicationIcon(item.packageName));
+                    iv.icon.setImageDrawable(AppIcons.load(iv.icon.getContext(), item.packageName));
                 } catch (PackageManager.NameNotFoundException e) {
                     iv.icon.setImageResource(android.R.drawable.sym_def_app_icon);
                 }
